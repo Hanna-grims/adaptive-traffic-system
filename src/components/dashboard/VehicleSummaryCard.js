@@ -29,14 +29,6 @@ export default function VehicleSummaryCard({
       <Item icon="🚚" label="Trucks" value={trucks} />
     </Card>
   );
-
-  <VehicleSummaryCard
-  cars={18}
-  motorcycles={9}
-  buses={2}
-  trucks={1}
-/>
-
 }
 
 const styles = StyleSheet.create({
