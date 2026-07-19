@@ -1,60 +1,58 @@
 /**
- * Main app tabs — shown after successful login.
- * More tabs (Dashboard, Analytics, etc.) will be added in later phases.
+ * Main app navigation — a slide-out drawer that mirrors the desktop sidebar.
+ * Shown after successful login.
  */
 
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Text } from 'react-native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import { useWindowDimensions } from 'react-native';
 import { theme } from '../constants';
+import AboutScreen from '../screens/About/AboutScreen';
 import DashboardScreen from '../screens/Dashboard/DashboardScreen';
+import DetectionLogsScreen from '../screens/Logs/DetectionLogsScreen';
+import MonitorScreen from '../screens/Monitor/MonitorScreen';
 import ProfileScreen from '../screens/Profile/ProfileScreen';
+import RecordingsScreen from '../screens/Recordings/RecordingsScreen';
+import SettingsScreen from '../screens/Settings/SettingsScreen';
+import DrawerContent from './DrawerContent';
 
-const Tab = createBottomTabNavigator();
-
-function TabIcon({ label, focused }) {
-const icons = {
-  Dashboard: '🚦',
-  Profile: '👤',
-};
-
-  return (
-    <Text style={{ fontSize: focused ? 20 : 18, opacity: focused ? 1 : 0.6 }}>
-      {icons[label] ?? '•'}
-    </Text>
-  );
-}
+const Drawer = createDrawerNavigator();
 
 export default function MainNavigator() {
+  const { width } = useWindowDimensions();
+  const isLargeScreen = width >= 900;
+
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
+    <Drawer.Navigator
+      drawerContent={(props) => <DrawerContent {...props} />}
+      screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: theme.colors.mediumGray,
-        tabBarStyle: {
-          backgroundColor: theme.colors.white,
-          borderTopColor: theme.colors.lightGray,
-          height: 60,
-          paddingBottom: 8,
-          paddingTop: 8,
+        drawerType: isLargeScreen ? 'permanent' : 'front',
+        drawerStyle: {
+          width: 260,
+          backgroundColor: theme.colors.surface,
+          borderRightColor: theme.colors.border,
+          borderRightWidth: 1,
         },
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
-        },
-        tabBarIcon: ({ focused }) => <TabIcon label={route.name} focused={focused} />,
-      })}
+        sceneStyle: { backgroundColor: theme.colors.background },
+        overlayColor: 'rgba(15, 15, 15, 0.35)',
+      }}
     >
-  <Tab.Screen
-  name="Dashboard"
-  component={DashboardScreen}
-  options={{ tabBarLabel: 'Dashboard' }}
-/>  
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{ tabBarLabel: 'Profile' }}
+      <Drawer.Screen name="Dashboard" component={DashboardScreen} />
+      <Drawer.Screen
+        name="TrafficLightA"
+        component={MonitorScreen}
+        initialParams={{ id: 'A' }}
       />
-    </Tab.Navigator>
+      <Drawer.Screen
+        name="TrafficLightB"
+        component={MonitorScreen}
+        initialParams={{ id: 'B' }}
+      />
+      <Drawer.Screen name="DetectionLogs" component={DetectionLogsScreen} />
+      <Drawer.Screen name="Recordings" component={RecordingsScreen} />
+      <Drawer.Screen name="Settings" component={SettingsScreen} />
+      <Drawer.Screen name="About" component={AboutScreen} />
+      <Drawer.Screen name="Profile" component={ProfileScreen} />
+    </Drawer.Navigator>
   );
 }

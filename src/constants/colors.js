@@ -1,6 +1,6 @@
 /**
  * Traffic management color palette.
- * These colors are used across the app for signals, alerts, and UI chrome.
+ * Warm cream + orange theme used across signals, alerts, and UI chrome.
  */
 
 export const Colors = {
@@ -9,24 +9,33 @@ export const Colors = {
   yellow: '#EAB308',
   red: '#EF4444',
 
-  // Neutrals
+  // Neutrals / surfaces
   white: '#FFFFFF',
-  background: '#F5F5F5',
+  background: '#FBF6EF',
+  surface: '#FFFCF8',
   card: '#FFFFFF',
   darkGray: '#1F2937',
-  mediumGray: '#6B7280',
-  lightGray: '#E5E7EB',
-  border: '#D1D5DB',
+  mediumGray: '#9AA0A6',
+  lightGray: '#EFE7DB',
+  border: '#ECE3D6',
+  divider: '#EDE5D8',
+  track: '#E4DED3',
 
-  // Semantic colors
-  primary: '#1F2937',
+  // Brand / semantic colors
+  primary: '#F26A21',
+  primaryDark: '#D65E15',
+  primarySoft: '#FCEBDD',
   success: '#22C55E',
+  successSoft: '#E4F7EA',
   warning: '#EAB308',
   danger: '#EF4444',
-  info: '#3B82F6',
+  dangerSoft: '#FCE3E3',
+  info: '#F26A21',
+  online: '#2FBF5B',
 
   // Text
-  textPrimary: '#111827',
-  textSecondary: '#6B7280',
+  textPrimary: '#26292E',
+  textSecondary: '#8B8D93',
+  textMuted: '#AAADB3',
   textOnDark: '#FFFFFF',
 };

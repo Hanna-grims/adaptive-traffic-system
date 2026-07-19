@@ -2,12 +2,12 @@
  * Profile Screen — shows user info and provides logout.
  */
 
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { Button, Card } from '../../components';
+import PageHeading from '../../components/PageHeading';
+import ScreenLayout from '../../components/ScreenLayout';
 import { theme } from '../../constants';
 import { useAuth } from '../../context/AuthContext';
-import { globalStyles } from '../../styles/global';
 
 function ProfileField({ label, value }) {
   return (
@@ -47,50 +47,36 @@ export default function ProfileScreen() {
   }
 
   return (
-    <SafeAreaView style={globalStyles.screen} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Profile</Text>
-        <Text style={styles.subtitle}>Your account information</Text>
+    <ScreenLayout subtitle="Profile">
+      <PageHeading
+        eyebrow="Account"
+        title="Profile"
+        description="Your account information"
+      />
 
-        <Card style={styles.card}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>
-              {displayName.charAt(0).toUpperCase()}
-            </Text>
-          </View>
+      <Card style={styles.card}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>
+            {displayName.charAt(0).toUpperCase()}
+          </Text>
+        </View>
 
-          <ProfileField label="Name" value={displayName} />
-          <ProfileField label="Email" value={displayEmail} />
-          <ProfileField label="Role" value={displayRole} />
-        </Card>
+        <ProfileField label="Name" value={displayName} />
+        <ProfileField label="Email" value={displayEmail} />
+        <ProfileField label="Role" value={displayRole} />
+      </Card>
 
-        <Button
-          title="Logout"
-          variant="danger"
-          onPress={handleLogout}
-          loading={authLoading}
-        />
-      </ScrollView>
-    </SafeAreaView>
+      <Button
+        title="Logout"
+        variant="danger"
+        onPress={handleLogout}
+        loading={authLoading}
+      />
+    </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    padding: theme.spacing.md,
-    paddingBottom: theme.spacing.xxl,
-  },
-  title: {
-    fontSize: theme.fontSize.xxl,
-    fontWeight: '800',
-    color: theme.colors.textPrimary,
-  },
-  subtitle: {
-    fontSize: theme.fontSize.md,
-    color: theme.colors.textSecondary,
-    marginBottom: theme.spacing.lg,
-    marginTop: theme.spacing.xs,
-  },
   card: {
     marginBottom: theme.spacing.lg,
   },
