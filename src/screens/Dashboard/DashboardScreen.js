@@ -1,105 +1,78 @@
 /**
- * Dashboard Screen
- * Main monitoring dashboard after successful login.
- * Displays:
- * - Header
- * - Live Camera Feed
- * - Traffic Light Status
- * - (More cards will be added in the next phases)
+ * Dashboard — "Live Traffic Overview".
+ * Overview stats + a card per traffic light that opens its monitoring view.
  */
 
-import { useEffect, useState } from 'react';
-
-import {
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
-
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import PremiumHeader from '../../components/dashboard/PremiumHeader';
-import CameraFeedCard from '../../components/dashboard/CameraFeedCard';
-import TrafficStatusCard from '../../components/dashboard/TrafficStatusCard';
-import VehicleSummaryCard from '../../components/dashboard/VehicleSummaryCard';
-
+import { Feather, Ionicons } from '@expo/vector-icons';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import OverviewStatCard from '../../components/dashboard/OverviewStatCard';
+import TrafficLightCard from '../../components/dashboard/TrafficLightCard';
+import PageHeading from '../../components/PageHeading';
+import ScreenLayout from '../../components/ScreenLayout';
 import { theme } from '../../constants';
-import { globalStyles } from '../../styles/global';
+import { trafficLights } from '../../data/trafficLights';
 
-import { useAuth } from '../../context/AuthContext';
+export default function DashboardScreen({ navigation }) {
+  const { width } = useWindowDimensions();
+  const twoColumns = width >= 760;
 
-export default function DashboardScreen() {
-
-  const { profile } = useAuth();
-
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(timer);
-
-  }, []);
+  const activeSignals = trafficLights.filter((l) => l.online).length;
+  const camerasOnline = trafficLights.filter((l) => l.cameraOnline).length;
 
   return (
-    <SafeAreaView style={globalStyles.screen}>
+    <ScreenLayout subtitle="Operator Dashboard">
+      <PageHeading
+        eyebrow="Operator Dashboard"
+        title="Live Traffic Overview"
+        description="Select a traffic light to open its live monitoring view."
+      />
 
-      <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
-      >
-
-            <PremiumHeader
-        userName={profile?.name ?? "Operator"}
+      <View style={[styles.statsRow, !twoColumns && styles.statsColumn]}>
+        <OverviewStatCard
+          icon={<Feather name="activity" size={20} color={theme.colors.primary} />}
+          label="Active Signals"
+          value={`${activeSignals} / ${trafficLights.length}`}
         />
+        <OverviewStatCard
+          icon={<Ionicons name="videocam-outline" size={20} color={theme.colors.primary} />}
+          label="Cameras Online"
+          value={`${camerasOnline}`}
+        />
+        <OverviewStatCard
+          icon={<Ionicons name="timer-outline" size={20} color={theme.colors.primary} />}
+          label="Avg. Wait"
+          value="0s"
+        />
+      </View>
 
-        {/* Live Camera Feed */}
-        <CameraFeedCard />
-
-        {/* Traffic Light Status */}
-        <View style={styles.row}>
-
-          <TrafficStatusCard
-            title="Traffic Light A"
-            color="GREEN"
-            countdown={18}
+      <View style={[styles.cardsRow, !twoColumns && styles.cardsColumn]}>
+        {trafficLights.map((light) => (
+          <TrafficLightCard
+            key={light.id}
+            light={light}
+            onMonitor={() => navigation.navigate(`TrafficLight${light.id}`)}
           />
-
-          <TrafficStatusCard
-            title="Traffic Light B"
-            color="RED"
-            countdown={32}
-          />
-
-        </View>
-
-        <VehicleSummaryCard
-            cars={18}
-            motorcycles={9}
-            buses={2}
-            trucks={1}
-            />
-
-      </ScrollView>
-
-    </SafeAreaView>
+        ))}
+      </View>
+    </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-
-  container: {
-    padding: theme.spacing.md,
-    paddingBottom: theme.spacing.xxl,
-  },
-
-  row: {
+  statsRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 10,
+    gap: theme.spacing.md,
+    marginBottom: theme.spacing.lg,
   },
-
+  statsColumn: {
+    flexDirection: 'column',
+  },
+  cardsRow: {
+    flexDirection: 'row',
+    gap: theme.spacing.md,
+    alignItems: 'flex-start',
+  },
+  cardsColumn: {
+    flexDirection: 'column',
+  },
 });
